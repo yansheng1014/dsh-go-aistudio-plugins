@@ -62,7 +62,14 @@ dsh-go-aistudio-plugins/
 
 ## 快速安装
 
-### 一键安装（推荐）
+### 方式一：下载 `.tgz` 本地导入（免 npm / 免命令行，Android dshGo 推荐）
+
+1. 前往 [GitHub Releases](https://github.com/yansheng1014/dsh-go-aistudio-plugins/releases) 下载 `local-aistudio2api-0.2.0.tgz` 和/或 `local-agy-mihomo-1.0.0.tgz`（无需解压）。
+2. 在 dshGo App 打开 **设置 › 插件 › 已安装**，点击顶部的 **从本地导入**，选择 `.tgz` 包确认安装并启用。
+3. 重启本机引擎即可生效。
+   > 注：如使用 `local-aistudio2api`，仍需在终端运行一次 `scripts/aistudio2api/ctl.sh` 部署（或使用下方一键脚本自动部署配套脚本）。
+
+### 方式二：一键脚本安装（含配套脚本，推荐）
 
 在 dshGo 手机内置 Ubuntu 终端执行：
 
