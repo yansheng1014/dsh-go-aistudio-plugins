@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+npm-debug.log*
+pnpm-debug.log*
+
+# Runtime & Secrets (never commit)
+.env
+.env.local
+auth/
+runtime/
+cache.db
+state.json
+meta.json
+config.yaml
+source.yaml
+pinned-node.txt
+*.pid
+*.log
+
+# OS
+.DS_Store
+Thumbs.db

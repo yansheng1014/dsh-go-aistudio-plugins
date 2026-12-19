@@ -1,0 +1,72 @@
+{
+  "name": "local-agy-mihomo",
+  "version": "1.0.0",
+  "description": "On-demand wake-up Mihomo proxy manager plugin specially adapted for dshGo (DeepSeek Harness Mobile).",
+  "private": true,
+  "type": "module",
+  "main": "lib/index.js",
+  "license": "MIT",
+  "author": "yansheng1014",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yansheng1014/dsh-go-aistudio-plugins.git",
+    "directory": "plugins/local-agy-mihomo"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-go",
+    "dshGo",
+    "deepseek-harness",
+    "mihomo",
+    "proxy",
+    "plugin"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "dsh": ">=0.2.1-rc.2 <0.3.0-0 || >=0.3.0-alpha.1 <0.4.0-0"
+  },
+  "dshGo": {
+    "v": 1,
+    "title": {
+      "zh": "AGY 代理",
+      "en": "AGY Proxy"
+    },
+    "icon": "globe",
+    "capabilities": [
+      "files"
+    ],
+    "contributes": {
+      "composer.strip": [
+        {
+          "id": "agy-proxy-strip",
+          "icon": "globe",
+          "text": {
+            "zh": "代理待命",
+            "en": "Proxy idle"
+          },
+          "panel": "agy-proxy-panel"
+        }
+      ],
+      "panels": [
+        {
+          "id": "agy-proxy-panel",
+          "title": {
+            "zh": "AGY 代理",
+            "en": "AGY Proxy"
+          },
+          "icon": "globe",
+          "placement": [
+            "chat.panel",
+            "session.tab",
+            "features"
+          ],
+          "presentation": "sheet"
+        }
+      ]
+    }
+  }
+}

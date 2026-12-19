@@ -1,0 +1,78 @@
+{
+  "name": "local-aistudio2api",
+  "version": "0.2.0",
+  "description": "AIStudio2API native control & proxy-node pinning plugin specially adapted for dshGo (DeepSeek Harness Mobile).",
+  "private": true,
+  "type": "module",
+  "main": "lib/index.js",
+  "license": "MIT",
+  "author": "yansheng1014",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yansheng1014/dsh-go-aistudio-plugins.git",
+    "directory": "plugins/local-aistudio2api"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-go",
+    "dshGo",
+    "deepseek-harness",
+    "aistudio2api",
+    "gemini",
+    "plugin"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "dsh": ">=0.2.1-rc.2 <0.3.0-0 || >=0.3.0-alpha.1 <0.4.0-0"
+  },
+  "dshGo": {
+    "v": 1,
+    "title": {
+      "zh": "AIStudio API 开关",
+      "en": "AIStudio API Switch"
+    },
+    "icon": "server",
+    "contributes": {
+      "composer.actions": [
+        {
+          "id": "open-switch",
+          "label": {
+            "zh": "API 开关",
+            "en": "API Switch"
+          },
+          "icon": "power"
+        }
+      ],
+      "panels": [
+        {
+          "id": "aistudio-panel",
+          "title": {
+            "zh": "AIStudio2API",
+            "en": "AIStudio2API"
+          },
+          "icon": "server",
+          "placement": [
+            "session.tab",
+            "features",
+            "chat.panel"
+          ]
+        },
+        {
+          "id": "aistudio-nodes",
+          "title": {
+            "zh": "选择固定节点",
+            "en": "Pin Proxy Node"
+          },
+          "icon": "globe",
+          "placement": [
+            "plugin"
+          ]
+        }
+      ]
+    }
+  }
+}

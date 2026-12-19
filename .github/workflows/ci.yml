@@ -1,0 +1,51 @@
+name: Validate dshGo Plugins
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validate plugin manifests & ESM syntax
+        run: |
+          node -e '
+            import("node:fs").then(fs => {
+              const plugins = ["local-aistudio2api", "local-agy-mihomo"];
+              for (const p of plugins) {
+                const dir = `plugins/${p}`;
+                const pkg = JSON.parse(fs.readFileSync(`${dir}/package.json`, "utf8"));
+                if (pkg.name !== p) throw new Error(`${dir}: package.json name mismatch`);
+                if (pkg.type !== "module") throw new Error(`${dir}: type must be module`);
+                if (!pkg.dsh?.bundle?.patch) throw new Error(`${dir}: missing dsh.bundle.patch`);
+                if (!pkg.dshGo || pkg.dshGo.v !== 1) throw new Error(`${dir}: invalid dshGo manifest`);
+                const patch = fs.readFileSync(`${dir}/cordis.patch.yml`, "utf8");
+                if (!patch.includes(`name: ${p}`)) throw new Error(`${dir}: cordis.patch.yml name mismatch`);
+                const entry = fs.readFileSync(`${dir}/${pkg.main}`, "utf8");
+                if (!entry.includes(`export const name = \x27${p}\x27`)) {
+                  throw new Error(`${dir}: entry export name mismatch`);
+                }
+                console.log(`OK: ${p} v${pkg.version}`);
+              }
+            });
+          '
+          node --check plugins/local-aistudio2api/lib/index.js
+          node --check plugins/local-agy-mihomo/lib/index.js
+          node --check plugins/local-agy-mihomo/lib/mihomo-manager.js
+
+      - name: Validate shell & python scripts
+        run: |
+          bash -n install.sh
+          bash -n uninstall.sh
+          bash -n scripts/aistudio2api/ctl.sh
+          bash -n scripts/proxy/proxy-env.sh
+          python3 -m py_compile scripts/aistudio2api/best-node.py
